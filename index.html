@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full-Stack Developer &amp; ML Engineer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050d1a'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='10' fill='%2300c8ff'>&lt;/&gt;</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:       #050d1a;
+  --surface:  #091528;
+  --border:   #122040;
+  --orange:   #00c8ff;
+  --pink:     #0af0c8;
+  --yellow:   #7b61ff;
+  --white:    #e8f4ff;
+  --muted:    #4a6a8a;
+  --dim:      #0d2040;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── CURSOR ── */
+
+/* ── BG GRID ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(0,200,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.05) 1px,transparent 1px);
+  background-size:60px 60px; z-index:0;
+}
+
+/* ── FREELANCE BANNER ── */
+.fl-banner {
+  position:relative; z-index:10;
+  background:linear-gradient(90deg,#7b61ff,#00c8ff,#7b61ff);
+  background-size:200% 100%;
+  padding:9px 0; overflow:hidden; height:38px; display:flex; align-items:center;
+}
+@keyframes gradShift { to{background-position:-200% 0} }
+.fl-banner-track { display:flex; align-items:center; white-space:nowrap; animation:marquee 20s linear infinite; flex-shrink:0; width:max-content; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.fl-item {
+  display:inline-flex; align-items:center; gap:18px; padding:0 36px;
+  font-family:'Fragment Mono',monospace; font-size:.68rem; letter-spacing:.12em;
+  text-transform:uppercase; color:#050d1a; font-weight:700;
+}
+.fl-dot { width:6px; height:6px; background:#050d1a; border-radius:50%; flex-shrink:0; }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100;
+  height:66px; padding:0 60px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(13,13,13,.93); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Bebas Neue',sans-serif; font-size:1.7rem; letter-spacing:.05em; color:var(--white); }
+.nav-logo span { color:var(--orange); }
+.nav-links { display:flex; gap:34px; }
+.nav-links a {
+  font-family:'Fragment Mono',monospace; font-size:.62rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s;
+}
+.nav-links a:hover { color:var(--orange); }
+.nav-status {
+  display:flex; align-items:center; gap:8px;
+  background:rgba(0,200,255,.1); border:1px solid rgba(0,200,255,.3);
+  padding:6px 14px; border-radius:4px;
+  font-family:'Fragment Mono',monospace; font-size:.6rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--orange);
+}
+.nav-status::before { content:''; width:7px; height:7px; background:var(--orange); border-radius:50%; animation:blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ── HERO ── */
+#hero { min-height:100vh; padding:80px 60px 0; position:relative; overflow:hidden; display:grid; grid-template-rows:1fr auto; }
+.hero-grid { display:grid; grid-template-columns:1fr 400px; gap:48px; align-items:end; padding-bottom:60px; }
+
+.hero-kicker {
+  display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  font-family:'Fragment Mono',monospace; font-size:.65rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--muted);
+}
+.hero-kicker::before { content:''; display:block; width:26px; height:1px; background:var(--orange); }
+
+.hero-name {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,12vw,11rem);
+  line-height:.88; letter-spacing:.01em; color:var(--white);
+}
+.hero-name .ln2 { color:var(--orange); display:block; }
+.hero-name .ln3 { color:transparent; -webkit-text-stroke:1px var(--dim); display:block; }
+
+.hero-right-panel { padding-bottom:16px; }
+.role-block { border-left:2px solid var(--orange); padding-left:18px; margin-bottom:24px; }
+.role-title { font-size:1rem; font-weight:700; color:var(--white); line-height:1.4; }
+.role-sub { font-size:.75rem; color:var(--muted); margin-top:4px; font-style:italic; }
+.hero-bio { font-size:.8rem; line-height:1.85; color:var(--muted); margin-bottom:28px; }
+.hero-bio strong { color:var(--white); font-weight:500; }
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+
+/* TICKER */
+.ticker-wrap { border-top:1px solid var(--border); padding:22px 0; overflow:hidden; }
+.ticker-track { display:flex; flex-shrink:0; animation:tkr 28s linear infinite; }
+@keyframes tkr { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item {
+  display:flex; align-items:center; gap:20px; padding:0 36px;
+  font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:.1em;
+  color:var(--dim); white-space:nowrap;
+}
+.ticker-item b { color:var(--orange); font-size:.55rem; }
+
+/* ── BUTTONS ── */
+.btn-fire {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--orange); color:#050d1a;
+  font-family:'DM Sans',sans-serif; font-weight:700;
+  font-size:.76rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:13px 26px; border-radius:4px;
+  text-decoration:none; border:none; 
+  position:relative; overflow:hidden; transition:transform .2s;
+}
+.btn-fire::after { content:''; position:absolute; inset:0; background:#0af0c8; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.btn-fire:hover { transform:translateY(-2px); }
+.btn-fire:hover::after { transform:scaleX(1); }
+.btn-fire > * { position:relative; z-index:1; }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1.5px solid var(--border); color:var(--muted); background:transparent;
+  font-family:'DM Sans',sans-serif; font-weight:700;
+  font-size:.76rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:13px 26px; border-radius:4px; text-decoration:none;
+  transition:border-color .2s,color .2s; 
+}
+.btn-ghost:hover { border-color:var(--white); color:var(--white); }
+
+/* ── LAYOUT ── */
+.sw { padding:70px 60px; max-width:1320px; margin:0 auto; }
+.sec-label {
+  font-family:'Fragment Mono',monospace; font-size:.6rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--orange); margin-bottom:12px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-label::before { content:''; display:block; width:22px; height:1px; background:var(--orange); }
+.sec-title {
+  font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,5vw,4.5rem);
+  line-height:1; letter-spacing:.02em; color:var(--white); margin-bottom:36px;
+}
+.sec-title em { color:var(--orange); font-style:normal; }
+.sec-title .ghost { color:transparent; -webkit-text-stroke:1px var(--dim); }
+.sec-divider { height:1px; background:var(--border); margin:0 60px; }
+
+/* ── STACKS ── */
+.stacks-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--border); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden; margin-bottom:36px;
+}
+.stack-card {
+  background:var(--surface); padding:34px 30px;
+  position:relative; overflow:hidden; transition:background .25s;
+}
+.stack-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--pink));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.stack-card:hover { background:#1a1a1a; }
+.stack-card:hover::after { transform:scaleX(1); }
+.stack-icon { font-size:1.8rem; margin-bottom:14px; display:block; }
+.stack-name { font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:.04em; color:var(--white); margin-bottom:8px; }
+.stack-desc { font-size:.73rem; line-height:1.7; color:var(--muted); margin-bottom:18px; }
+.stack-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.tag {
+  font-family:'Fragment Mono',monospace; font-size:.56rem; letter-spacing:.1em;
+  text-transform:uppercase; padding:4px 10px; border-radius:3px;
+  border:1px solid var(--border); color:var(--muted);
+  transition:border-color .2s,color .2s;
+}
+.tag.h { border-color:rgba(0,200,255,.4); color:var(--orange); }
+.stack-card:hover .tag { border-color:rgba(0,200,255,.2); color:var(--white); }
+.stack-card:hover .tag.h { border-color:rgba(0,200,255,.6); color:var(--orange); }
+
+/* SKILL BARS */
+.skills-2col { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.skills-col-title { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:.04em; color:var(--white); margin-bottom:24px; }
+.skill-row { margin-bottom:18px; }
+.skill-hdr { display:flex; justify-content:space-between; margin-bottom:8px; }
+.skill-lbl { font-size:.76rem; font-weight:500; color:var(--white); }
+.skill-pct { font-family:'Fragment Mono',monospace; font-size:.62rem; color:var(--orange); }
+.bar-bg { height:2px; background:var(--border); border-radius:2px; overflow:hidden; }
+.bar-fg { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--orange),var(--pink)); transform:scaleX(0); transform-origin:left; transition:transform 1.3s cubic-bezier(.16,1,.3,1); }
+.bar-fg.go { transform:scaleX(1); }
+
+/* ── FREELANCE ── */
+.fl-section {
+  border:1px solid var(--border); border-radius:8px;
+  overflow:hidden; padding:60px 56px; background:var(--surface); position:relative;
+}
+.fl-section::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 75% 50%,rgba(0,200,255,.09) 0%,transparent 60%);
+}
+.fl-inner { display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:start; position:relative; z-index:1; }
+.avail-badge {
+  display:inline-flex; align-items:center; gap:9px;
+  background:rgba(0,200,255,.1); border:1px solid rgba(0,200,255,.3);
+  padding:7px 14px; border-radius:4px; margin-bottom:24px;
+  font-family:'Fragment Mono',monospace; font-size:.6rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--orange);
+}
+.avail-badge .pd { width:7px; height:7px; background:var(--orange); border-radius:50%; animation:blink 1.5s infinite; flex-shrink:0; }
+.fl-heading { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,3.5vw,3.5rem); line-height:1; letter-spacing:.02em; color:var(--white); margin-bottom:18px; }
+.fl-heading span { color:var(--orange); }
+.fl-body { font-size:.8rem; line-height:1.85; color:var(--muted); max-width:100%; }
+.fl-body strong { color:var(--white); }
+.service-list { display:flex; flex-direction:column; gap:10px; width:100%; }
+.svc-item {
+  display:flex; align-items:center; gap:12px; padding:14px 18px;
+  background:rgba(0,200,255,.06); border:1px solid rgba(0,200,255,.15);
+  border-radius:5px; font-size:.76rem; color:var(--white); font-weight:500;
+  transition:background .2s,border-color .2s;
+}
+.svc-item:hover { background:rgba(0,200,255,.12); border-color:rgba(0,200,255,.4); }
+.svc-icon { font-size:1rem; flex-shrink:0; }
+.svc-avail { margin-left:auto; font-family:'Fragment Mono',monospace; font-size:.56rem; color:var(--orange); }
+
+/* ── EXPERIENCE ── */
+.exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.exp-card { border:1px solid var(--border); border-radius:8px; background:var(--surface); overflow:hidden; transition:border-color .3s,transform .3s; }
+.exp-card:hover { border-color:rgba(0,200,255,.4); transform:translateY(-4px); }
+.exp-top { padding:30px 30px 22px; border-bottom:1px solid var(--border); }
+.exp-badge { display:inline-block; font-family:'Fragment Mono',monospace; font-size:.56rem; letter-spacing:.15em; text-transform:uppercase; padding:4px 10px; border-radius:3px; margin-bottom:14px; }
+.eb-int { background:rgba(0,200,255,.1); color:var(--orange); border:1px solid rgba(0,200,255,.25); }
+.eb-edu { background:rgba(10,240,200,.15); color:#0af0c8; border:1px solid rgba(10,240,200,.3); }
+.exp-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:.03em; color:var(--white); margin-bottom:4px; }
+.exp-org { font-size:.7rem; color:var(--muted); margin-bottom:10px; }
+.exp-date { font-family:'Fragment Mono',monospace; font-size:.58rem; color:var(--orange); }
+.exp-body { padding:22px 30px; }
+.exp-pts { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.exp-pts li { font-size:.74rem; line-height:1.7; color:var(--muted); padding-left:16px; position:relative; }
+.exp-pts li::before { content:'—'; position:absolute; left:0; color:var(--orange); }
+
+/* ── PROJECTS ── */
+.proj-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+.proj-card { border:1px solid var(--border); border-radius:8px; background:var(--surface); display:flex; flex-direction:column; overflow:hidden; transition:border-color .3s,transform .35s cubic-bezier(.16,1,.3,1); }
+.proj-card:hover { border-color:rgba(0,200,255,.6); transform:translateY(-6px); }
+.proj-bar { height:3px; background:linear-gradient(90deg,var(--orange),var(--pink)); }
+.proj-bar.alt { background:linear-gradient(90deg,#7b61ff,#00c8ff); }
+.proj-bar.alt2 { background:linear-gradient(90deg,#0af0c8,#00c8ff); }
+.proj-body { padding:26px; flex:1; display:flex; flex-direction:column; }
+.proj-num { font-family:'Fragment Mono',monospace; font-size:.56rem; color:var(--muted); margin-bottom:10px; }
+.proj-emoji { font-size:1.7rem; margin-bottom:12px; }
+.proj-title { font-family:'Bebas Neue',sans-serif; font-size:1.45rem; letter-spacing:.03em; color:var(--white); margin-bottom:9px; }
+.proj-desc { font-size:.73rem; line-height:1.75; color:var(--muted); margin-bottom:18px; flex:1; }
+.proj-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:16px; }
+.proj-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.proj-link { font-family:'Fragment Mono',monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--orange); text-decoration:none; display:flex; align-items:center; gap:5px; transition:gap .2s; }
+.proj-link:hover { gap:9px; }
+.proj-cta { background:linear-gradient(135deg,rgba(0,200,255,.08),rgba(123,97,255,.08)); border-color:rgba(0,200,255,.2); justify-content:center; align-items:center; text-align:center; padding:40px; }
+
+/* ── CONTACT ── */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.cl-card { display:flex; align-items:center; gap:16px; padding:20px 22px; border:1px solid var(--border); border-radius:6px; background:var(--surface); text-decoration:none; transition:border-color .2s,transform .2s; margin-bottom:10px; }
+.cl-card:hover { border-color:var(--orange); transform:translateX(5px); }
+.cl-icon { font-size:1.3rem; width:40px; flex-shrink:0; }
+.cl-label { font-family:'Fragment Mono',monospace; font-size:.56rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+.cl-val { font-size:.8rem; color:var(--white); margin-top:2px; }
+.form-wrap { display:flex; flex-direction:column; gap:13px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.f-label { font-family:'Fragment Mono',monospace; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:6px; }
+.f-input,.f-ta { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:12px 14px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:.78rem; outline:none; transition:border-color .2s; }
+.f-input:focus,.f-ta:focus { border-color:var(--orange); }
+.f-ta { resize:vertical; min-height:115px; }
+
+/* ── FOOTER ── */
+footer { padding:36px 60px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); position:relative; z-index:2; }
+.ft-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); }
+.ft-logo span { color:var(--orange); }
+footer p { font-family:'Fragment Mono',monospace; font-size:.58rem; color:var(--muted); }
+
+/* ── REVEAL ── */
+.rv { opacity:1; transform:none; }
+.rv.in { opacity:1; transform:none; }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--orange); }
+
+@media(max-width:960px){
+  nav { padding:0 24px; }
+  .nav-links { display:none; }
+  #hero,.sw { padding-left:24px; padding-right:24px; }
+  #hero { padding-top:60px; }
+  .hero-grid,.stacks-grid,.skills-2col,.fl-inner,.exp-grid,.proj-grid,.contact-grid { grid-template-columns:1fr; }
+  .stacks-grid { gap:0; }
+  .sec-divider { margin:0 24px; }
+  footer { flex-direction:column; gap:10px; padding:28px 24px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+
+
+
+<!-- SCROLLING FREELANCE BANNER -->
+<div class="fl-banner">
+  <div class="fl-banner-track">
+    <div class="fl-item"><div class="fl-dot"></div>Currently Available for Freelance Work</div>
+    <div class="fl-item"><div class="fl-dot"></div>Full-Stack Web Development</div>
+    <div class="fl-item"><div class="fl-dot"></div>ML &amp; AI Engineering</div>
+    <div class="fl-item"><div class="fl-dot"></div>API &amp; Backend Development</div>
+    <div class="fl-item"><div class="fl-dot"></div>Remote-Ready · Worldwide</div>
+    <div class="fl-item"><div class="fl-dot"></div>Let's Build Something Great</div>
+    <div class="fl-item"><div class="fl-dot"></div>Currently Available for Freelance Work</div>
+    <div class="fl-item"><div class="fl-dot"></div>Full-Stack Web Development</div>
+    <div class="fl-item"><div class="fl-dot"></div>ML &amp; AI Engineering</div>
+    <div class="fl-item"><div class="fl-dot"></div>API &amp; Backend Development</div>
+    <div class="fl-item"><div class="fl-dot"></div>Remote-Ready · Worldwide</div>
+    <div class="fl-item"><div class="fl-dot"></div>Let's Build Something Great</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DEV<span>&lt;/&gt;</span></div>
+  <div class="nav-links">
+    <a href="#stacks">Stacks</a>
+    <a href="#freelance">Freelance</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <div class="nav-status">Open to Work</div>
+</nav>
+
+<main>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-kicker rv">Full-Stack Developer &amp; ML Engineer</div>
+      <h1 class="hero-name rv d1">
+        FULL STACK
+        <span class="ln2">DEVELOPER</span>
+      </h1>
+    </div>
+    <div class="hero-right-panel rv d2">
+      <div class="role-block">
+        <div class="role-title">Full-Stack Developer<br>&amp; ML Engineer</div>
+        <div class="role-sub">Python · React · Node.js · TensorFlow · .NET</div>
+      </div>
+      <p class="hero-bio">
+        I build <strong>end-to-end digital products</strong> — from pixel-perfect frontends to scalable backends and intelligent ML pipelines. Based in Lahore, <strong>available for freelance projects worldwide.</strong>
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-fire"><span>View Projects</span><span>→</span></a>
+        <a href="#contact" class="btn-ghost">Hire Me</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item">React.js<b>★</b></div>
+      <div class="ticker-item">Node.js<b>★</b></div>
+      <div class="ticker-item">Python<b>★</b></div>
+      <div class="ticker-item">FastAPI<b>★</b></div>
+      <div class="ticker-item">TensorFlow<b>★</b></div>
+      <div class="ticker-item">MongoDB<b>★</b></div>
+      <div class="ticker-item">SQL Server<b>★</b></div>
+      <div class="ticker-item">C# / .NET<b>★</b></div>
+      <div class="ticker-item">Flutter<b>★</b></div>
+      <div class="ticker-item">Scikit-learn<b>★</b></div>
+      <div class="ticker-item">Streamlit<b>★</b></div>
+      <div class="ticker-item">Git &amp; GitHub<b>★</b></div>
+      <div class="ticker-item">React.js<b>★</b></div>
+      <div class="ticker-item">Node.js<b>★</b></div>
+      <div class="ticker-item">Python<b>★</b></div>
+      <div class="ticker-item">FastAPI<b>★</b></div>
+      <div class="ticker-item">TensorFlow<b>★</b></div>
+      <div class="ticker-item">MongoDB<b>★</b></div>
+      <div class="ticker-item">SQL Server<b>★</b></div>
+      <div class="ticker-item">C# / .NET<b>★</b></div>
+      <div class="ticker-item">Flutter<b>★</b></div>
+      <div class="ticker-item">Scikit-learn<b>★</b></div>
+      <div class="ticker-item">Streamlit<b>★</b></div>
+      <div class="ticker-item">Git &amp; GitHub<b>★</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STACKS ── -->
+<div class="sw" id="stacks">
+  <div class="sec-label rv">Development Stacks</div>
+  <h2 class="sec-title rv">What I <em>Build</em> <span class="ghost">With</span></h2>
+
+  <div class="stacks-grid rv d1">
+    <div class="stack-card">
+      <span class="stack-icon">🌐</span>
+      <div class="stack-name">Frontend Dev</div>
+      <p class="stack-desc">Fast, responsive, pixel-perfect UIs. From component architecture to performance optimization and state management.</p>
+      <div class="stack-tags">
+        <span class="tag h">React.js</span><span class="tag h">Next.js</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Tailwind</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">⚙️</span>
+      <div class="stack-name">Backend &amp; APIs</div>
+      <p class="stack-desc">Robust server logic, RESTful APIs, real-time systems, auth flows, and database-heavy architectures built to scale.</p>
+      <div class="stack-tags">
+        <span class="tag h">Node.js</span><span class="tag h">Express</span><span class="tag h">FastAPI</span><span class="tag">Python</span><span class="tag">JWT/Auth</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🗄️</span>
+      <div class="stack-name">Databases</div>
+      <p class="stack-desc">Schema design, complex queries, and managing both relational and document-based data stores for production systems.</p>
+      <div class="stack-tags">
+        <span class="tag h">MongoDB</span><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Mongoose</span><span class="tag">SQLAlchemy</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🤖</span>
+      <div class="stack-name">ML &amp; AI</div>
+      <p class="stack-desc">End-to-end ML pipelines — data preprocessing, feature engineering, model training, evaluation, and real-world deployment.</p>
+      <div class="stack-tags">
+        <span class="tag h">TensorFlow</span><span class="tag h">Scikit-learn</span><span class="tag">PyTorch</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">📱</span>
+      <div class="stack-name">Mobile &amp; Desktop</div>
+      <p class="stack-desc">Cross-platform mobile apps and Windows desktop applications — native feel, performant, and ready for real users.</p>
+      <div class="stack-tags">
+        <span class="tag h">Flutter</span><span class="tag">Dart</span><span class="tag">C#/.NET MVC</span><span class="tag">WinForms</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🔐</span>
+      <div class="stack-name">Security &amp; Networks</div>
+      <p class="stack-desc">Applied cryptography, encrypted transfer protocols, VPN integration, and Cisco network architecture design.</p>
+      <div class="stack-tags">
+        <span class="tag h">AES/RSA</span><span class="tag">TLS/SSL</span><span class="tag">Streamlit</span><span class="tag">Packet Tracer</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-2col">
+    <div class="rv">
+      <div class="skills-col-title">Core Strengths</div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">Python &amp; ML</span><span class="skill-pct">90%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".90"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">React / Node.js</span><span class="skill-pct">82%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".82"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">Databases (SQL + NoSQL)</span><span class="skill-pct">78%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".78"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">TensorFlow / Deep Learning</span><span class="skill-pct">72%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".72"></div></div></div>
+    </div>
+    <div class="rv d1">
+      <div class="skills-col-title">Also Proficient In</div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">Data Science &amp; EDA</span><span class="skill-pct">85%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".85"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">C# / .NET MVC</span><span class="skill-pct">75%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".75"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">Flutter / Mobile</span><span class="skill-pct">65%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".65"></div></div></div>
+      <div class="skill-row"><div class="skill-hdr"><span class="skill-lbl">C / C++ (DSA)</span><span class="skill-pct">70%</span></div><div class="bar-bg"><div class="bar-fg" data-w=".70"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- ── FREELANCE ── -->
+<div class="sw" id="freelance">
+  <div class="sec-label rv">Open for Business</div>
+  <h2 class="sec-title rv"><em>Freelance</em> <span class="ghost">Services</span></h2>
+  <div class="fl-section rv">
+    <div class="fl-inner">
+      <div>
+        <div class="avail-badge"><div class="pd"></div>Currently Available — 2026</div>
+        <h3 class="fl-heading">Ready to bring<br>your idea to <span>life.</span></h3>
+        <p class="fl-body">
+          I'm actively taking <strong>freelance projects</strong> — from MVPs and landing pages to full-scale web apps and AI-powered tools. I work fast, communicate clearly, and deliver production-ready code.<br><br>
+          Need a <strong>MERN stack web app</strong>, a <strong>machine learning model</strong>, a <strong>data dashboard</strong>, or a <strong>mobile app</strong>? I've got you covered. Remote-friendly and available globally.
+        </p>
+        <br><br>
+        <a href="#contact" class="btn-fire"><span>Start a Project</span><span>→</span></a>
+      </div>
+      <div class="service-list">
+        <div class="svc-item"><span class="svc-icon">🌐</span>Web Apps (MERN / Next.js)<span class="svc-avail">Available</span></div>
+        <div class="svc-item"><span class="svc-icon">🤖</span>ML Models &amp; Pipelines<span class="svc-avail">Available</span></div>
+        <div class="svc-item"><span class="svc-icon">📊</span>Data Dashboards &amp; EDA<span class="svc-avail">Available</span></div>
+        <div class="svc-item"><span class="svc-icon">⚙️</span>REST APIs &amp; Backends<span class="svc-avail">Available</span></div>
+        <div class="svc-item"><span class="svc-icon">📱</span>Mobile Apps (Flutter)<span class="svc-avail">Available</span></div>
+        <div class="svc-item"><span class="svc-icon">🖥️</span>Desktop .NET Apps<span class="svc-avail">Available</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- ── EXPERIENCE ── -->
+<div class="sw" id="experience">
+  <div class="sec-label rv">Background</div>
+  <h2 class="sec-title rv">Experience &amp; <em>Education</em></h2>
+  <div class="exp-grid">
+    <div class="exp-card rv">
+      <div class="exp-top">
+        <span class="exp-badge eb-int">Internship</span>
+        <div class="exp-title">Software Eng. Intern</div>
+        <div class="exp-org">Netsol Technologies Limited · Lahore</div>
+        <div class="exp-date">2023 — Rotational Program</div>
+      </div>
+      <div class="exp-body">
+        <ul class="exp-pts">
+          <li>Rotated across software development, QA, business analysis, and project management.</li>
+          <li>Contributed to testing, documentation, and feature tasks within Agile sprint teams.</li>
+          <li>Gained enterprise-level understanding of software delivery and cross-functional workflows.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-card rv d1">
+      <div class="exp-top">
+        <span class="exp-badge eb-edu">Education</span>
+        <div class="exp-title">B.Sc. Computer Science</div>
+        <div class="exp-org">University of Engineering &amp; Technology · New Campus, Lahore</div>
+        <div class="exp-date">2023 — 2027 · 3rd Year, 5th Semester</div>
+      </div>
+      <div class="exp-body">
+        <ul class="exp-pts">
+          <li>Specialising in Machine Learning, AI, and Data Science.</li>
+          <li>Academic projects in computer vision, NLP, network security, and systems programming.</li>
+          <li>Core courses: DSA, Algorithms, Database Systems, Computer Networks, OOP, Linear Algebra.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+<!-- ── PROJECTS ── -->
+<div class="sw" id="projects">
+  <div class="sec-label rv">Featured Work</div>
+  <h2 class="sec-title rv">Projects that <em>Ship</em></h2>
+  <div class="proj-grid">
+
+    <div class="proj-card rv">
+      <div class="proj-bar"></div>
+      <div class="proj-body">
+        <div class="proj-num">01 / 05</div>
+        <div class="proj-emoji">📈</div>
+        <div class="proj-title">Stock Price Predictor</div>
+        <p class="proj-desc">Time-series forecasting benchmarking Linear Regression, RNN, LSTM &amp; GRU models. Best result: GRU — MAE 5.22%, RMSE 6.98%.</p>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag h">Python</span><span class="tag">TensorFlow</span><span class="tag">LSTM/GRU</span></div>
+          <a href="https://github.com/fizamanzoor21" class="proj-link" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card rv d1">
+      <div class="proj-bar alt"></div>
+      <div class="proj-body">
+        <div class="proj-num">02 / 05</div>
+        <div class="proj-emoji">🌿</div>
+        <div class="proj-title">Global Air Quality Predictor</div>
+        <p class="proj-desc">Full ML pipeline on a global AQI dataset — data cleaning, EDA, AQI proxy construction, regression &amp; classification with comparative model analysis.</p>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag h">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">EDA</span></div>
+          <a href="https://github.com/fizamanzoor21/Global-Air-Quality-Analysis" class="proj-link" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card rv d2">
+      <div class="proj-bar alt2"></div>
+      <div class="proj-body">
+        <div class="proj-num">03 / 05</div>
+        <div class="proj-emoji">🔐</div>
+        <div class="proj-title">Secure File Transfer System</div>
+        <p class="proj-desc">AES-256 + RSA encrypted file transfer over TLS with VPN integration and Streamlit UI. Applied cryptography meets network security.</p>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag h">Python</span><span class="tag">AES/RSA</span><span class="tag">Streamlit</span></div>
+          <a href="https://github.com/fizamanzoor21/Secure-File-Transfer" class="proj-link" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card rv d3">
+      <div class="proj-bar"></div>
+      <div class="proj-body">
+        <div class="proj-num">04 / 05</div>
+        <div class="proj-emoji">🍽️</div>
+        <div class="proj-title">Mess Management System</div>
+        <p class="proj-desc">Role-based .NET MVC web portal for university mess — attendance tracking, billing automation, and Stripe payment integration for students and admins.</p>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag h">C#/.NET</span><span class="tag">SQL Server</span><span class="tag">Stripe</span></div>
+          <a href="https://github.com/fizamanzoor21/mess-management-system" class="proj-link" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card rv">
+      <div class="proj-bar alt"></div>
+      <div class="proj-body">
+        <div class="proj-num">05 / 05</div>
+        <div class="proj-emoji">✈️</div>
+        <div class="proj-title">Flight Management System</div>
+        <p class="proj-desc">DSA-focused C++ application for managing flights, passengers, and bookings using efficient data structures for real-time scheduling.</p>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag h">C++</span><span class="tag">DSA</span><span class="tag">OOP</span></div>
+          <a href="https://github.com/fizamanzoor21/Flight-Management-System" class="proj-link" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>
+
+<div class="sec-divider"></div>
+
+
+</main>
+
+<footer>
+  <div class="ft-logo">DEV<span>&lt;/&gt;</span></div>
+  <p>© 2026 · Full-Stack Developer &amp; ML Engineer</p>
+  <p>Open to freelance worldwide</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+
+// SCROLL REVEAL + BARS
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar-fg').forEach(b=>{
+        const w=parseFloat(b.dataset.w||'.8');
+        b.style.width=(w*100)+'%';
+        setTimeout(()=>b.classList.add('go'),50);
+      });
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// BAR OBSERVER (standalone)
+const bObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const w=parseFloat(e.target.dataset.w||'.8');
+      e.target.style.width=(w*100)+'%';
+      setTimeout(()=>e.target.classList.add('go'),50);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.bar-fg').forEach(b=>bObs.observe(b));
+
+// FORM
+function submitForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('sbtn');
+  if(!document.getElementById('fn').value||!document.getElementById('fe').value){
+    btn.children[0].textContent='Fill required fields!';
+    setTimeout(()=>btn.children[0].textContent='Send Message',2e3);return;
+  }
+  btn.children[0].textConte
